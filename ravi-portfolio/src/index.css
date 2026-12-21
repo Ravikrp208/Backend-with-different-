@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-950: #0d100f;
+  --color-charcoal-900: #121514;
+  --color-charcoal-850: #171b19;
+  --color-charcoal-800: #1c221f;
+  --color-charcoal-700: #262e2a;
+  --color-charcoal-600: #333e38;
+  --color-charcoal-500: #4c5a52;
+
+  --color-forest-950: #0a1f0f;
+  --color-forest-900: #103218;
+  --color-forest-800: #174921;
+  --color-forest-700: #1d6428;
+  --color-forest-600: #228b22;
+  --color-forest-500: #2da63a;
+  --color-forest-400: #4bc467;
+  --color-forest-300: #7be098;
+  --color-forest-200: #b2f2c4;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #121514;
+    color: #eef3ef;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #121514;
+  }
+
+  /* Custom ForestGreen scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #121514;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262e2a;
+    border-radius: 999px;
+    border: 2px solid #121514;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #228b22;
+  }
+}
+
+/* Subtle organic film grain */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Architectural subtle dot/grid matrix */
+.bg-grid-forest {
+  background-image:
+    linear-gradient(to right, rgba(34, 139, 34, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 139, 34, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Glass charcoal card */
+.card-charcoal {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 34, 31, 0.88) 0%,
+    rgba(20, 25, 22, 0.92) 100%
+  );
+  border: 1px solid rgba(51, 62, 56, 0.72);
+  box-shadow:
+    0 18px 45px -24px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(123, 224, 152, 0.05);
+}
+
+.card-charcoal:hover {
+  border-color: rgba(45, 166, 58, 0.45);
+}
+
+/* Glowing ForestGreen rim button */
+.btn-forest {
+  background: linear-gradient(135deg, #228b22 0%, #17611d 100%);
+  box-shadow:
+    0 8px 28px -8px rgba(34, 139, 34, 0.65),
+    inset 0 1px 0 rgba(178, 242, 196, 0.28);
+}
+.btn-forest:hover {
+  background: linear-gradient(135deg, #299e2d 0%, #1b7021 100%);
+  box-shadow:
+    0 12px 34px -6px rgba(45, 166, 58, 0.78),
+    inset 0 1px 0 rgba(178, 242, 196, 0.38);
+}
+
+/* Marquee keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee-left,
+.marquee-wrap:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70%, 100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-float-slow,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
