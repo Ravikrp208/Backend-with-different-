@@ -75,6 +75,13 @@ export default function AboutBento({ stats }) {
       id="about"
       className="relative z-10 mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
     >
+      {/* Monumental subtle serif watermark */}
+      <div
+        aria-hidden="true"
+        className="section-watermark pointer-events-none absolute -top-2 left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[14vw] font-semibold uppercase tracking-[0.06em] lg:text-[150px]"
+      >
+        ABOUT
+      </div>
       {/* Section Heading */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -89,7 +96,7 @@ export default function AboutBento({ stats }) {
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#eef3ef] sm:text-5xl">
             Developer.{' '}
-            <span className="font-serif font-normal italic text-[#7be098]">Builder.</span>{' '}
+            <span className="font-serif font-normal italic text-[#4ade94]">Builder.</span>{' '}
             Educator.
           </h2>
         </div>

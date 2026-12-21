@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 
 /**
- * Elevated charcoal card with a soft ForestGreen radial spotlight
- * that tracks the pointer across the surface.
+ * Deep obsidian-emerald charcoal glass card with a soft emerald radial spotlight
+ * matching the glowing rim aesthetic.
  */
 export default function SpotlightCard({
   children,
   className = '',
-  glowColor = 'rgba(34, 139, 34, 0.18)',
+  glowColor = 'rgba(74, 222, 148, 0.16)',
   ...props
 }) {
   const cardRef = useRef(null)
@@ -28,7 +28,7 @@ export default function SpotlightCard({
       ref={cardRef}
       onMouseMove={handleMove}
       onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}
-      className={`card-charcoal relative overflow-hidden transition-colors duration-300 ${className}`}
+      className={`card-charcoal relative overflow-hidden transition-all duration-300 ${className}`}
       {...props}
     >
       <div

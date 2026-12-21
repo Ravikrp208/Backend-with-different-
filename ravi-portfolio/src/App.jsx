@@ -67,27 +67,27 @@ export default function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#121514] text-[#eef3ef]">
-      {/* Scroll-Linked ForestGreen Top Beam */}
+    <div className="relative min-h-screen overflow-x-clip bg-[#050a08] text-[#eef5f0]">
+      {/* Scroll-Linked Emerald Top Beam */}
       <motion.div
         style={{ scaleX, transformOrigin: '0% 50%' }}
-        className="fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-[#1d6428] via-[#228B22] to-[#7be098] shadow-[0_0_12px_#4bc467]"
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-[#124729] via-[#2db86c] to-[#7ef0b8] shadow-[0_0_12px_#4ade94]"
       />
 
-      {/* Ambient Grid & Subtle Grain */}
+      {/* Ambient Subtle Grid & Grain */}
       <div
         aria-hidden="true"
-        className="bg-grid-forest pointer-events-none fixed inset-0 z-0 opacity-60"
+        className="bg-grid-forest pointer-events-none fixed inset-0 z-0 opacity-65"
       />
       <div
         aria-hidden="true"
-        className="bg-noise pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
+        className="bg-noise pointer-events-none fixed inset-0 z-0 opacity-[0.025]"
       />
 
-      {/* Interactive ForestGreen Particle Canvas */}
+      {/* Ambient Emerald Constellation Canvas */}
       <ForestCanvas />
 
-      {/* Navigation */}
+      {/* Minimalist Floating Navbar */}
       <Navbar />
 
       {/* Main Content */}

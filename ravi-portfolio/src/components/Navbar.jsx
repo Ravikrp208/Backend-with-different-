@@ -4,6 +4,7 @@ import { Github, Menu, X, ArrowUpRight } from 'lucide-react'
 import { PROFILE } from '../data/profile'
 
 const NAV_ITEMS = [
+  { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'github', label: 'GitHub' },
@@ -13,20 +14,25 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('about')
+  const [active, setActive] = useState('top')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 28)
+      setScrolled(window.scrollY > 36)
 
-      const offsets = NAV_ITEMS.map(({ id }) => {
+      if (window.scrollY < 320) {
+        setActive('top')
+        return
+      }
+
+      const offsets = NAV_ITEMS.slice(1).map(({ id }) => {
         const el = document.getElementById(id)
         if (!el) return { id, top: Infinity }
-        return { id, top: Math.abs(el.getBoundingClientRect().top - 160) }
+        return { id, top: Math.abs(el.getBoundingClientRect().top - 180) }
       })
       const nearest = offsets.sort((a, b) => a.top - b.top)[0]
-      if (nearest && nearest.top < 600) {
+      if (nearest) {
         setActive(nearest.id)
       }
     }
@@ -37,39 +43,38 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:pt-5">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-[#4ade94]/15 bg-[#050a08]/82 backdrop-blur-xl'
+          : 'bg-gradient-to-b from-[#050a08]/85 via-[#050a08]/35 to-transparent'
+      }`}
+    >
       <motion.nav
-        initial={{ y: -24, opacity: 0 }}
+        initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className={`flex w-full max-w-5xl items-center justify-between rounded-2xl border px-3.5 py-2.5 backdrop-blur-xl transition-all duration-300 sm:px-5 ${
-          scrolled
-            ? 'border-[#2f3c34] bg-[#141816]/88 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.85)]'
-            : 'border-[#262e2a]/80 bg-[#141816]/60'
-        }`}
+        className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12"
       >
-        {/* Monogram Logo */}
+        {/* Left Glowing Emerald Bird / Monogram Mark */}
         <a
           href="#top"
+          onClick={() => setActive('top')}
           className="group flex items-center gap-2.5 focus:outline-none"
-          aria-label="Ravi Pandit Home"
+          aria-label="Ravi Kumar Pandit Home"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#228B22]/60 bg-[#103218]/60 font-mono text-sm font-bold text-[#7be098] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#4bc467]">
-            {PROFILE.initials}
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#2da63a] shadow-[0_0_10px_#2da63a]" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#4ade94]/35 bg-[#0c2419]/70 text-[#4ade94] shadow-[0_0_24px_-6px_rgba(74,222,148,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#7ef0b8]">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+              <path d="M21.8 6.4c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.8-.8-1.9-1.3-3.1-1.3-2.4 0-4.3 1.9-4.3 4.3 0 .3 0 .7.1 1C7.8 9.5 4.6 7.8 2.5 5.2c-.4.6-.6 1.4-.6 2.2 0 1.5.8 2.8 1.9 3.6-.7 0-1.4-.2-1.9-.5v.1c0 2.1 1.5 3.8 3.4 4.2-.4.1-.8.2-1.2.2-.3 0-.6 0-.8-.1.5 1.7 2.1 3 4 3-1.5 1.2-3.4 1.8-5.4 1.8-.4 0-.7 0-1-.1 1.9 1.2 4.2 1.9 6.6 1.9 7.9 0 12.3-6.6 12.3-12.3v-.6c.8-.6 1.5-1.3 2.1-2.2-.2.1-.1.1-.1 0z" />
+            </svg>
           </span>
-          <div className="hidden sm:block">
-            <p className="font-display text-sm font-semibold tracking-tight text-[#eef3ef]">
-              {PROFILE.shortName}
-            </p>
-            <p className="font-mono text-[10px] tracking-wider text-[#7be098]/80 uppercase">
-              @{PROFILE.username}
-            </p>
-          </div>
+          <span className="hidden font-display text-sm font-semibold tracking-tight text-[#eef5f0] sm:inline">
+            {PROFILE.shortName}
+          </span>
         </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden items-center gap-1 rounded-xl border border-[#262e2a]/80 bg-[#191f1c]/80 p-1 md:flex">
+        {/* Center Clean Text Links (Active Pill Only) */}
+        <ul className="hidden items-center gap-2 md:flex lg:gap-4">
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id
             return (
@@ -77,15 +82,17 @@ export default function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={() => setActive(item.id)}
-                  className={`relative z-10 block rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                    isActive ? 'text-[#eef3ef]' : 'text-[#9cad9f] hover:text-[#eef3ef]'
+                  className={`relative z-10 block rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'text-[#eef5f0]'
+                      : 'text-[#b7c9be] hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-pill"
+                      layoutId="nav-active-capsule"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-lg border border-[#228B22]/55 bg-[#228B22]/22"
+                      className="absolute inset-0 -z-10 rounded-full border border-[#4ade94]/55 bg-[#0e3222]/85 shadow-[0_0_20px_-6px_rgba(74,222,148,0.55)]"
                     />
                   )}
                   {item.label}
@@ -95,31 +102,24 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
+        {/* Right Glowing Pill CTA */}
+        <div className="flex items-center gap-2.5">
           <a
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="hidden items-center gap-1.5 rounded-xl border border-[#2f3c34] bg-[#1c221f]/90 px-3 py-2 text-xs font-medium text-[#d5e2d8] transition-all hover:border-[#228B22] hover:bg-[#174921]/40 hover:text-white sm:inline-flex"
+            className="btn-forest hidden items-center gap-1.5 rounded-full px-5 py-2 text-[13px] font-medium text-[#eef5f0] transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
           >
-            <Github className="h-3.5 w-3.5 text-[#7be098]" />
+            <Github className="h-3.5 w-3.5 text-[#bdf8da]" />
             <span>GitHub</span>
-            <ArrowUpRight className="h-3 w-3 opacity-70" />
-          </a>
-
-          <a
-            href="#contact"
-            className="btn-forest hidden rounded-xl px-3.5 py-2 text-xs font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 md:inline-flex"
-          >
-            Let&apos;s Talk
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
           </a>
 
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#2f3c34] bg-[#1c221f] text-[#eef3ef] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#4ade94]/35 bg-[#0b1f16]/85 text-[#eef5f0] md:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -134,7 +134,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.22 }}
-            className="absolute inset-x-4 top-[74px] rounded-2xl border border-[#2f3c34] bg-[#161b18]/95 p-3 backdrop-blur-2xl shadow-2xl md:hidden"
+            className="mx-4 mb-4 rounded-3xl border border-[#4ade94]/30 bg-[#08130e]/95 p-3 backdrop-blur-2xl shadow-2xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -145,7 +145,11 @@ export default function Navbar() {
                     setActive(item.id)
                     setOpen(false)
                   }}
-                  className="rounded-xl px-4 py-2.5 text-sm font-medium text-[#d5e2d8] transition-colors hover:bg-[#228B22]/20 hover:text-[#7be098]"
+                  className={`rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
+                    active === item.id
+                      ? 'border border-[#4ade94]/50 bg-[#0e3222]/85 text-white'
+                      : 'text-[#c2d4c9] hover:bg-[#0e3222]/50 hover:text-white'
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -154,7 +158,7 @@ export default function Navbar() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-forest mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white"
+                className="btn-forest mt-2 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white"
               >
                 <Github className="h-4 w-4" />
                 Visit GitHub

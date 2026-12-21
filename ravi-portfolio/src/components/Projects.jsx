@@ -25,6 +25,12 @@ export default function Projects() {
       id="projects"
       className="relative z-10 mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
     >
+      <div
+        aria-hidden="true"
+        className="section-watermark pointer-events-none absolute -top-2 left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[13vw] font-semibold uppercase tracking-[0.06em] lg:text-[148px]"
+      >
+        PROJECTS
+      </div>
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -44,7 +50,7 @@ export default function Projects() {
         </div>
 
         {/* Filter Pills with layoutId */}
-        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#28332c] bg-[#161b18]/85 p-1.5">
+        <div className="flex flex-wrap gap-1.5 rounded-full border border-[#4ade94]/22 bg-[#08130e]/90 p-1.5 backdrop-blur-md">
           {PROJECT_CATEGORIES.map((cat) => {
             const active = category === cat
             return (
@@ -52,15 +58,15 @@ export default function Projects() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`relative rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  active ? 'text-[#eef3ef]' : 'text-[#9cad9f] hover:text-[#eef3ef]'
+                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                  active ? 'text-white' : 'text-[#9cb5a6] hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="project-filter-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl border border-[#228B22]/60 bg-[#228B22]/25"
+                    className="absolute inset-0 rounded-full border border-[#4ade94]/60 bg-[#0e3422]/90 shadow-[0_0_16px_-4px_rgba(74,222,148,0.5)]"
                   />
                 )}
                 <span className="relative z-10">{cat}</span>

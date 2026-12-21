@@ -54,6 +54,12 @@ export default function GitHubExplorer({ repos, isLive }) {
       id="github"
       className="relative z-10 mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
     >
+      <div
+        aria-hidden="true"
+        className="section-watermark pointer-events-none absolute -top-2 left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[13vw] font-semibold uppercase tracking-[0.06em] lg:text-[148px]"
+      >
+        GITHUB
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

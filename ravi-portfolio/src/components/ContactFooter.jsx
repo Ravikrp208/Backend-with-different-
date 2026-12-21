@@ -72,7 +72,7 @@ export default function ContactFooter() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="btn-forest inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+              className="btn-forest inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
             >
               <Mail className="h-4 w-4" />
               <span>Email Me</span>
@@ -81,7 +81,7 @@ export default function ContactFooter() {
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#324138] bg-[#171e1a] px-5 py-3 font-mono text-xs font-medium text-[#dce8de] transition-all hover:border-[#228B22] hover:bg-[#103218]/45"
+              className="btn-pill-outline inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs font-medium text-[#dcece2] transition-all"
             >
               <AnimatePresence mode="wait">
                 {copied ? (
