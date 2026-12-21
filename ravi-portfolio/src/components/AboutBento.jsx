@@ -182,7 +182,7 @@ export default function AboutBento({ stats }) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="flex flex-col gap-5 md:col-span-5"
         >
-          <SpotlightCard className="rounded-3xl p-6">
+          <SpotlightCard className="shrink-0 rounded-3xl p-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-mono text-xs text-[#8fa193]">
                 <Clock className="h-3.5 w-3.5 text-[#7be098]" />
@@ -193,10 +193,10 @@ export default function AboutBento({ stats }) {
             <p className="mt-3 font-mono text-3xl font-semibold tracking-tight text-[#eef3ef]">
               {timeStr || 'IST'}
             </p>
-            <p className="mt-1 text-xs text-[#8fa193]">UTC +05:30 · Open to remote collaboration</p>
+            <p className="mt-1.5 text-xs leading-normal text-[#8fa193]">UTC +05:30 · Open to remote collaboration</p>
           </SpotlightCard>
 
-          <SpotlightCard className="h-full rounded-3xl p-6">
+          <SpotlightCard className="flex-1 rounded-3xl p-6">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#7be098]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Currently Exploring</span>

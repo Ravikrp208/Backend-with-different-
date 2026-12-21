@@ -18,7 +18,7 @@ export default function Hero({ stats }) {
   return (
     <section
       id="top"
-      className="relative z-10 flex min-h-screen w-full flex-col justify-between overflow-x-clip px-5 pb-12 pt-24 sm:px-8 lg:px-12 lg:pb-14 lg:pt-24"
+      className="relative z-10 flex min-h-screen w-full flex-col justify-between overflow-x-clip px-5 pb-10 pt-20 sm:px-8 lg:px-12 lg:pb-12 lg:pt-20"
     >
       {/* Ambient Emerald Canopy Floor Glow */}
       <div
@@ -30,43 +30,49 @@ export default function Hero({ stats }) {
         className="pointer-events-none absolute right-[8%] top-[18%] -z-10 h-[400px] w-[480px] rounded-full bg-[#228B22]/14 blur-[145px]"
       />
 
-      {/* Monumental Serif Wordmark + Centered Emerald Bird Cutout */}
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center py-6 sm:py-10 lg:min-h-[430px]">
+      {/* Monumental Serif Wordmark + Centered Edited Portrait Cutout */}
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 items-end justify-center pt-2 sm:pt-4 lg:min-h-[390px]">
         {/* Layer 1: Towering Editorial Serif Wordmark */}
         <motion.div
           style={{ y: wordmarkY }}
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex -translate-y-[58%] select-none items-center justify-between px-2 sm:justify-center sm:gap-[18vw] lg:gap-[16vw]"
+          className="pointer-events-none absolute inset-x-0 top-[36%] z-0 flex -translate-y-1/2 select-none items-center justify-between px-2 sm:justify-center sm:gap-[16vw] lg:top-[42%] lg:gap-[13vw]"
         >
           <span
             className="wordmark-metallic whitespace-nowrap font-semibold uppercase leading-[0.82] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(3.2rem, 11.4vw, 11.2rem)' }}
+            style={{ fontSize: 'clamp(3rem, 11vw, 10.6rem)' }}
           >
             RAVI
           </span>
           <span
             className="wordmark-metallic whitespace-nowrap font-semibold uppercase leading-[0.82] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(3.2rem, 11.4vw, 11.2rem)' }}
+            style={{ fontSize: 'clamp(3rem, 11vw, 10.6rem)' }}
           >
             PANDIT
           </span>
         </motion.div>
 
-        {/* Layer 2: Central Forest-Emerald Kingfisher Cutout */}
+        {/* Subtle Forest-Emerald Rim Aura behind Portrait */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-10 left-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 rounded-full bg-[#197a46]/26 blur-[95px]"
+        />
+
+        {/* Layer 2: Ravi's Edited Dark-Studio Portrait Cutout */}
         <motion.div
           style={{ y: birdY }}
-          initial={{ opacity: 0, y: 28, scale: 0.94 }}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.0, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 flex w-full items-center justify-center"
+          transition={{ duration: 0.95, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 flex w-full items-end justify-center"
         >
-          <div className="relative w-[300px] sm:w-[390px] lg:w-[460px] xl:w-[500px]">
+          <div className="relative w-[290px] sm:w-[350px] lg:w-[395px] xl:w-[415px]">
             <img
-              src="/images/hero-bird.png"
-              alt="Forest-emerald kingfisher centerpiece"
-              className="pointer-events-none mx-auto h-auto w-full select-none object-contain drop-shadow-[0_28px_55px_rgba(34,139,34,0.34)]"
+              src="/images/ravi-portrait.png"
+              alt="Ravi Kumar Pandit studio portrait"
+              className="pointer-events-none mx-auto h-auto w-full select-none object-contain drop-shadow-[0_24px_48px_rgba(34,139,34,0.22)]"
             />
           </div>
         </motion.div>
@@ -76,7 +82,7 @@ export default function Hero({ stats }) {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.45 }}
-          className="absolute bottom-4 right-0 z-20 hidden items-center gap-3 rounded-full border border-[#4ade94]/25 bg-[#07140e]/80 py-1.5 pl-2 pr-4 backdrop-blur-md md:flex lg:bottom-8"
+          className="absolute bottom-4 right-0 z-20 hidden items-center gap-3 rounded-full border border-[#4ade94]/25 bg-[#07140e]/80 py-1.5 pl-2 pr-4 backdrop-blur-md md:flex lg:bottom-36"
         >
           <div className="flex -space-x-2.5">
             <img
@@ -108,7 +114,7 @@ export default function Hero({ stats }) {
       {/* Bottom Composition Row: Left Headline & Pills + Right 3 Asymmetric Glass Cards */}
       <motion.div
         style={{ y: cardsY }}
-        className="relative z-20 mx-auto -mt-4 grid w-full max-w-[1440px] items-end gap-8 lg:-mt-20 lg:grid-cols-12 lg:gap-6"
+        className="relative z-20 mx-auto -mt-12 grid w-full max-w-[1440px] items-end gap-8 lg:-mt-28 lg:grid-cols-12 lg:gap-6"
       >
         {/* Bottom-Left Hero Copy & Rounded Pill Buttons */}
         <motion.div

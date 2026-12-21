@@ -13,7 +13,7 @@ export const PROFILE = {
   instagram: 'https://www.instagram.com/ravik_umar9228/',
   blog: 'https://static-blog-app-rho.vercel.app/',
   previousPortfolio: 'https://portfolio-eight-swart-htossp9qxm.vercel.app/',
-  avatarUrl: 'https://avatars.githubusercontent.com/u/214997468?v=4',
+  avatarUrl: '/images/ravi-avatar.jpg',
   bio: 'Web developer with strong foundations across frontend and backend engineering. Building scalable REST APIs, full-stack MERN & Next.js apps, containerized deployments, and exploring Python & Generative AI.',
   roles: [
     'MERN Stack Developer',
