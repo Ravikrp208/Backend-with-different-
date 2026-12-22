@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { LANGUAGE_COLORS, PROFILE } from '../data/profile'
 import SpotlightCard from './SpotlightCard'
+import { TextReveal } from './TextReveal'
 
 function formatRelativeDate(dateStr) {
   try {
@@ -69,17 +70,21 @@ export default function GitHubExplorer({ repos, isLive }) {
       >
         <div>
           <div className="flex items-center gap-2.5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7be098]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff8b7b]">
               03 / Open Source Feed
             </p>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#228B22]/45 bg-[#103218]/60 px-2 py-0.5 font-mono text-[10px] text-[#b2f2c4]">
-              <Radio className="h-2.5 w-2.5 text-[#4bc467]" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#ff8b7b]/40 bg-[#2d1512]/65 px-2 py-0.5 font-mono text-[10px] text-[#ffcfc7]">
+              <Radio className="h-2.5 w-2.5 text-[#ff6f5e]" />
               {isLive ? 'Live GitHub API' : 'Synced Snapshot'}
             </span>
           </div>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#eef3ef] sm:text-5xl">
-            GitHub{' '}
-            <span className="font-serif font-normal italic text-[#7be098]">Repositories</span>
+            <TextReveal text="GitHub" delay={0.05} />{' '}
+            <TextReveal
+              text="Repositories"
+              delay={0.16}
+              wordClassName="font-serif font-normal italic text-emerald-shimmer"
+            />
           </h2>
         </div>
 

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { FEATURED_PROJECTS, PROJECT_CATEGORIES } from '../data/profile'
 import SpotlightCard from './SpotlightCard'
+import { TextReveal } from './TextReveal'
 
 export default function Projects() {
   const [category, setCategory] = useState('All')
@@ -40,12 +41,16 @@ export default function Projects() {
         className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
       >
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7be098]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff8b7b]">
             02 / Selected Work
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#eef3ef] sm:text-5xl">
-            Featured{' '}
-            <span className="font-serif font-normal italic text-[#7be098]">Projects</span>
+            <TextReveal text="Featured" delay={0.05} />{' '}
+            <TextReveal
+              text="Projects"
+              delay={0.16}
+              wordClassName="font-serif font-normal italic text-emerald-shimmer"
+            />
           </h2>
         </div>
 
@@ -108,8 +113,20 @@ export default function Projects() {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#228B22]/45 bg-[#103218]/65 px-2.5 py-1 font-mono text-[10px] font-medium text-[#b2f2c4]">
-                      <FolderGit2 className="h-3 w-3 text-[#7be098]" />
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium ${
+                        project.status === 'Flagship Build' || project.status === 'Live on Vercel'
+                          ? 'border-[#ff8b7b]/45 bg-[#2d1512]/70 text-[#ffcfc7]'
+                          : 'border-[#228B22]/45 bg-[#103218]/65 text-[#b2f2c4]'
+                      }`}
+                    >
+                      <FolderGit2
+                        className={`h-3 w-3 ${
+                          project.status === 'Flagship Build' || project.status === 'Live on Vercel'
+                            ? 'text-[#ff8b7b]'
+                            : 'text-[#7be098]'
+                        }`}
+                      />
                       {project.status}
                     </span>
                     <span className="font-mono text-[11px] text-[#8fa193]">{project.year}</span>

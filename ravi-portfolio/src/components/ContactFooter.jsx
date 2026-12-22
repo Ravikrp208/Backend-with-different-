@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { PROFILE } from '../data/profile'
+import { TextReveal } from './TextReveal'
 
 export default function ContactFooter() {
   const [copied, setCopied] = useState(false)
@@ -56,12 +57,18 @@ export default function ContactFooter() {
         />
 
         <div className="relative z-10">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#7be098]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#ff8b7b]">
             05 / Let&apos;s Collaborate
           </p>
           <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#eef3ef] sm:text-5xl">
-            Have an idea or backend challenge?{' '}
-            <span className="font-serif font-normal italic text-[#7be098]">Let&apos;s build it.</span>
+            <TextReveal text="Have an idea or backend challenge?" delay={0.05} stagger={0.05} className="justify-center" />{' '}
+            <TextReveal
+              text="Let's build it."
+              delay={0.32}
+              stagger={0.07}
+              wordClassName="font-serif font-normal italic text-coral-shimmer"
+              className="justify-center"
+            />
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#a7b7ab] sm:text-base">
             Open to collaborating on full-stack web apps, Node.js &amp; Express APIs, Dockerized

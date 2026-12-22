@@ -63,10 +63,11 @@ export default function Navbar() {
           className="group flex items-center gap-2.5 focus:outline-none"
           aria-label="Ravi Kumar Pandit Home"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#4ade94]/35 bg-[#0c2419]/70 text-[#4ade94] shadow-[0_0_24px_-6px_rgba(74,222,148,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#7ef0b8]">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#4ade94]/35 bg-[#0c2419]/70 text-[#4ade94] shadow-[0_0_24px_-6px_rgba(74,222,148,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#7ef0b8]">
             <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
               <path d="M21.8 6.4c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.8-.8-1.9-1.3-3.1-1.3-2.4 0-4.3 1.9-4.3 4.3 0 .3 0 .7.1 1C7.8 9.5 4.6 7.8 2.5 5.2c-.4.6-.6 1.4-.6 2.2 0 1.5.8 2.8 1.9 3.6-.7 0-1.4-.2-1.9-.5v.1c0 2.1 1.5 3.8 3.4 4.2-.4.1-.8.2-1.2.2-.3 0-.6 0-.8-.1.5 1.7 2.1 3 4 3-1.5 1.2-3.4 1.8-5.4 1.8-.4 0-.7 0-1-.1 1.9 1.2 4.2 1.9 6.6 1.9 7.9 0 12.3-6.6 12.3-12.3v-.6c.8-.6 1.5-1.3 2.1-2.2-.2.1-.1.1-.1 0z" />
             </svg>
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#050a08] bg-[#ff6f5e] shadow-[0_0_8px_#ff6f5e]" />
           </span>
           <span className="hidden font-display text-sm font-semibold tracking-tight text-[#eef5f0] sm:inline">
             {PROFILE.shortName}

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { PROFILE } from '../data/profile'
 import SpotlightCard from './SpotlightCard'
+import { TextReveal } from './TextReveal'
 
 // Deterministic organic forest-green contribution heatmap pattern
 function buildContributionGrid() {
@@ -91,13 +92,17 @@ export default function AboutBento({ stats }) {
         className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
       >
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7be098]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff8b7b]">
             01 / About &amp; Ethos
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#eef3ef] sm:text-5xl">
-            Developer.{' '}
-            <span className="font-serif font-normal italic text-[#4ade94]">Builder.</span>{' '}
-            Educator.
+            <TextReveal text="Developer." delay={0.05} />{' '}
+            <TextReveal
+              text="Builder."
+              delay={0.18}
+              wordClassName="font-serif font-normal italic text-emerald-shimmer"
+            />{' '}
+            <TextReveal text="Educator." delay={0.3} />
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[#9cad9f]">
@@ -188,7 +193,7 @@ export default function AboutBento({ stats }) {
                 <Clock className="h-3.5 w-3.5 text-[#7be098]" />
                 <span>Local Time · India</span>
               </div>
-              <span className="h-2 w-2 rounded-full bg-[#4bc467] shadow-[0_0_8px_#4bc467]" />
+              <span className="h-2 w-2 rounded-full bg-[#ff6f5e] shadow-[0_0_8px_#ff6f5e]" />
             </div>
             <p className="mt-3 font-mono text-3xl font-semibold tracking-tight text-[#eef3ef]">
               {timeStr || 'IST'}

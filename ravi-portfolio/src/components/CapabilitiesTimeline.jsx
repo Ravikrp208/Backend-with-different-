@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { Server, Layers, Container, Sparkles } from 'lucide-react'
 import { CAPABILITIES, TIMELINE } from '../data/profile'
 import SpotlightCard from './SpotlightCard'
+import { TextReveal } from './TextReveal'
 
 const ICONS = {
   server: Server,
@@ -37,12 +38,16 @@ export default function CapabilitiesTimeline() {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6 }}
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7be098]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff8b7b]">
           04 / Craft &amp; Journey
         </p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#eef3ef] sm:text-5xl">
-          What I{' '}
-          <span className="font-serif font-normal italic text-[#7be098]">Architect</span>
+          <TextReveal text="What I" delay={0.05} />{' '}
+          <TextReveal
+            text="Architect"
+            delay={0.18}
+            wordClassName="font-serif font-normal italic text-emerald-shimmer"
+          />
         </h2>
       </motion.div>
 
@@ -63,7 +68,7 @@ export default function CapabilitiesTimeline() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#228B22]/55 bg-[#103218]/60 text-[#7be098]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#5a6d60]">
+                  <span className="font-mono text-xs font-semibold text-[#ff8b7b]/85">
                     {cap.num}
                   </span>
                 </div>
@@ -103,10 +108,10 @@ export default function CapabilitiesTimeline() {
         <div className="relative pl-8 sm:pl-12">
           {/* Base Track */}
           <div className="absolute bottom-2 left-3 top-2 w-[2px] rounded-full bg-[#242e28] sm:left-4" />
-          {/* Scroll-Linked ForestGreen Progress Line */}
+          {/* Scroll-Linked ForestGreen to Coral Progress Line */}
           <motion.div
             style={{ scaleY: lineScale, transformOrigin: 'top' }}
-            className="absolute bottom-2 left-3 top-2 w-[2px] rounded-full bg-gradient-to-b from-[#228B22] via-[#4bc467] to-[#7be098] shadow-[0_0_14px_#2da63a] sm:left-4"
+            className="absolute bottom-2 left-3 top-2 w-[2px] rounded-full bg-gradient-to-b from-[#228B22] via-[#4ade94] to-[#ff6f5e] shadow-[0_0_14px_rgba(255,111,94,0.45)] sm:left-4"
           />
 
           <div className="space-y-8">
@@ -120,7 +125,7 @@ export default function CapabilitiesTimeline() {
                 className="relative"
               >
                 {/* Node Dot */}
-                <span className="absolute -left-[25px] top-2 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#2da63a] bg-[#121514] shadow-[0_0_12px_rgba(45,166,58,0.8)] sm:-left-[37px]" />
+                <span className="absolute -left-[25px] top-2 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#ff8b7b] bg-[#050a08] shadow-[0_0_12px_rgba(255,111,94,0.75)] sm:-left-[37px]" />
 
                 <div className="card-charcoal rounded-2xl p-5 transition-colors hover:border-[#228B22]/55 sm:p-6">
                   <span className="font-mono text-[11px] font-semibold tracking-wider text-[#7be098]">

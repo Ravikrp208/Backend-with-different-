@@ -68,10 +68,10 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#050a08] text-[#eef5f0]">
-      {/* Scroll-Linked Emerald Top Beam */}
+      {/* Scroll-Linked Emerald to Coral Top Beam */}
       <motion.div
         style={{ scaleX, transformOrigin: '0% 50%' }}
-        className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-[#124729] via-[#2db86c] to-[#7ef0b8] shadow-[0_0_12px_#4ade94]"
+        className="fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-[#124729] via-[#4ade94] to-[#ff6f5e] shadow-[0_0_14px_rgba(255,111,94,0.55)]"
       />
 
       {/* Ambient Subtle Grid & Grain */}

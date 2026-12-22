@@ -19,6 +19,11 @@
   --color-forest-300: #7ef0b8;
   --color-forest-200: #bdf8da;
 
+  --color-coral-600: #e85545;
+  --color-coral-500: #ff6f5e;
+  --color-coral-400: #ff8b7b;
+  --color-coral-300: #ffb4a8;
+
   /* Editorial & UI Font Pairing matching reference style */
   --font-serif-poster: "Bodoni Moda", "Playfair Display", Georgia, serif;
   --font-serif: "Playfair Display", "Instrument Serif", Georgia, serif;
@@ -123,8 +128,27 @@
   backdrop-filter: blur(12px);
 }
 .btn-pill-outline:hover {
-  border-color: rgba(74, 222, 148, 0.58);
-  background: rgba(14, 40, 28, 0.75);
+  border-color: rgba(255, 139, 123, 0.62);
+  background: rgba(42, 18, 16, 0.52);
+  box-shadow: 0 8px 24px -10px rgba(255, 111, 94, 0.45);
+}
+
+/* Warm Coral accent card variation */
+.card-coral {
+  background: linear-gradient(
+    155deg,
+    rgba(36, 17, 15, 0.84) 0%,
+    rgba(9, 13, 12, 0.94) 60%,
+    rgba(11, 34, 23, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 139, 123, 0.34);
+  box-shadow:
+    0 24px 55px -28px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 180, 168, 0.14),
+    inset 0 0 36px -22px rgba(255, 111, 94, 0.28);
+}
+.card-coral:hover {
+  border-color: rgba(255, 139, 123, 0.68);
 }
 
 /* Subtle organic grain */
@@ -180,11 +204,49 @@
 }
 .animate-pulse-ring { animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
 
+@keyframes emerald-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-emerald-shimmer {
+  background: linear-gradient(
+    90deg,
+    #3ec97d 0%,
+    #a8f8ce 35%,
+    #4ade94 60%,
+    #228b22 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: emerald-shimmer 4.8s ease-in-out infinite;
+}
+
+.text-coral-shimmer {
+  background: linear-gradient(
+    90deg,
+    #ff6f5e 0%,
+    #ffbe9e 38%,
+    #ff8b7b 66%,
+    #e85545 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: emerald-shimmer 5.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right,
   .animate-float-slow,
-  .animate-pulse-ring {
+  .animate-pulse-ring,
+  .text-emerald-shimmer,
+  .text-coral-shimmer {
     animation: none !important;
   }
 }

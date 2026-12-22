@@ -21,7 +21,7 @@ export default function ForestCanvas() {
     const pointer = { x: -9999, y: -9999 }
     const count = Math.min(62, Math.max(28, Math.floor((width * height) / 28000)))
 
-    const nodes = Array.from({ length: count }, () => ({
+    const nodes = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.28,
@@ -29,6 +29,7 @@ export default function ForestCanvas() {
       r: Math.random() * 1.9 + 0.8,
       alpha: Math.random() * 0.42 + 0.16,
       phase: Math.random() * Math.PI * 2,
+      coral: idx % 5 === 0,
     }))
 
     const resize = () => {
@@ -77,7 +78,9 @@ export default function ForestCanvas() {
         const pulse = 0.78 + 0.22 * Math.sin(t * 0.0014 + a.phase)
         ctx.beginPath()
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(75, 196, 103, ${a.alpha * pulse})`
+        ctx.fillStyle = a.coral
+          ? `rgba(255, 111, 94, ${a.alpha * pulse})`
+          : `rgba(75, 196, 103, ${a.alpha * pulse})`
         ctx.fill()
 
         // Node links
