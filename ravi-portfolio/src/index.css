@@ -66,13 +66,46 @@
   font-family: var(--font-serif-poster);
   background: linear-gradient(
     180deg,
-    rgba(218, 238, 228, 0.56) 0%,
-    rgba(162, 198, 179, 0.32) 55%,
-    rgba(60, 108, 84, 0.08) 100%
+    rgba(226, 245, 236, 0.68) 0%,
+    rgba(162, 204, 183, 0.38) 56%,
+    rgba(56, 112, 84, 0.1) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@keyframes wordmark-sheen {
+  0% { background-position: 180% 50%; }
+  100% { background-position: -80% 50%; }
+}
+
+.wordmark-metallic-animated {
+  font-family: var(--font-serif-poster);
+  background: linear-gradient(
+    108deg,
+    rgba(155, 198, 177, 0.32) 0%,
+    rgba(218, 242, 230, 0.62) 34%,
+    rgba(126, 240, 184, 0.86) 48%,
+    rgba(255, 196, 184, 0.68) 56%,
+    rgba(182, 218, 199, 0.42) 68%,
+    rgba(72, 126, 98, 0.16) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmark-sheen 7.5s ease-in-out infinite;
+  filter: drop-shadow(0 12px 30px rgba(10, 32, 22, 0.55));
+}
+
+@keyframes caret-pulse {
+  0%, 45% { opacity: 1; box-shadow: 0 0 10px rgba(255, 111, 94, 0.9); }
+  55%, 100% { opacity: 0.18; box-shadow: 0 0 2px rgba(255, 111, 94, 0.25); }
+}
+
+.caret-glow {
+  animation: caret-pulse 1.05s ease-in-out infinite;
 }
 
 /* Subtle section watermark header */
@@ -213,31 +246,34 @@
 .text-emerald-shimmer {
   background: linear-gradient(
     90deg,
-    #3ec97d 0%,
-    #a8f8ce 35%,
-    #4ade94 60%,
-    #228b22 100%
+    #2db86c 0%,
+    #7ef0b8 28%,
+    #d6ffea 48%,
+    #4ade94 70%,
+    #1f9d55 100%
   );
-  background-size: 220% 100%;
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: emerald-shimmer 4.8s ease-in-out infinite;
+  animation: emerald-shimmer 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(74, 222, 148, 0.18));
 }
 
 .text-coral-shimmer {
   background: linear-gradient(
     90deg,
     #ff6f5e 0%,
-    #ffbe9e 38%,
+    #ffd0be 36%,
     #ff8b7b 66%,
     #e85545 100%
   );
-  background-size: 220% 100%;
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: emerald-shimmer 5.2s ease-in-out infinite;
+  animation: emerald-shimmer 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(255, 111, 94, 0.18));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -246,7 +282,9 @@
   .animate-float-slow,
   .animate-pulse-ring,
   .text-emerald-shimmer,
-  .text-coral-shimmer {
+  .text-coral-shimmer,
+  .wordmark-metallic-animated,
+  .caret-glow {
     animation: none !important;
   }
 }
