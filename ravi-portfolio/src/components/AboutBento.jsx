@@ -123,16 +123,22 @@ export default function AboutBento({ stats }) {
         >
           <SpotlightCard className="h-full rounded-3xl p-6 sm:p-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              <div className="relative shrink-0">
-                <div className="h-24 w-24 overflow-hidden rounded-2xl border-2 border-[#228B22]/65 bg-[#103218] shadow-[0_0_30px_-6px_rgba(34,139,34,0.5)]">
-                  <img
-                    src={PROFILE.avatarUrl}
-                    alt={PROFILE.name}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                  />
+              <div className="group/avatar relative shrink-0">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1.5 rounded-[20px] bg-gradient-to-br from-[#4ade94]/40 via-[#15693d]/10 to-[#ff8b7b]/35 opacity-80 blur-md transition-opacity duration-300 group-hover/avatar:opacity-100"
+                />
+                <div className="relative h-24 w-24 overflow-hidden rounded-2xl bg-gradient-to-br from-[#4ade94]/80 via-[#1a4a31] to-[#ff8b7b]/55 p-[1.5px] shadow-[0_12px_32px_-8px_rgba(34,139,34,0.55)]">
+                  <div className="h-full w-full overflow-hidden rounded-[14.5px] bg-[#08110d]">
+                    <img
+                      src={PROFILE.avatarUrl}
+                      alt={PROFILE.name}
+                      className="h-full w-full object-cover object-top contrast-[1.04] saturate-[1.05] transition-transform duration-500 group-hover/avatar:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
-                <span className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-lg border border-[#228B22] bg-[#121514] text-[#7be098] shadow-md">
+                <span className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-lg border border-[#4ade94]/65 bg-[#0a1a12] text-[#7ef0b8] shadow-md">
                   <GraduationCap className="h-3.5 w-3.5" />
                 </span>
               </div>

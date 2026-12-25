@@ -55,7 +55,7 @@ export default function Projects() {
         </div>
 
         {/* Filter Pills with layoutId */}
-        <div className="flex flex-wrap gap-1.5 rounded-full border border-[#4ade94]/22 bg-[#08130e]/90 p-1.5 backdrop-blur-md">
+        <div className="flex flex-wrap gap-1 rounded-full border border-[#4ade94]/22 bg-[#08130e]/90 p-1.5 backdrop-blur-md lg:flex-nowrap">
           {PROJECT_CATEGORIES.map((cat) => {
             const active = category === cat
             return (
@@ -63,7 +63,7 @@ export default function Projects() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active ? 'text-white' : 'text-[#9cb5a6] hover:text-white'
                 }`}
               >

@@ -208,6 +208,32 @@
   mix-blend-mode: lighten;
 }
 
+/* Editorial arched hero portrait stage with seamless bottom fade */
+.portrait-stage-mask {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.portrait-ring-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(74, 222, 148, 0.58) 0%,
+    rgba(126, 240, 184, 0.28) 28%,
+    rgba(255, 139, 123, 0.28) 56%,
+    rgba(12, 23, 18, 0.04) 84%,
+    transparent 100%
+  );
+}
+
+@keyframes orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 24s linear infinite;
+}
+
 @keyframes marquee-left {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -281,6 +307,7 @@
   .animate-marquee-right,
   .animate-float-slow,
   .animate-pulse-ring,
+  .animate-orbit-slow,
   .text-emerald-shimmer,
   .text-coral-shimmer,
   .wordmark-metallic-animated,

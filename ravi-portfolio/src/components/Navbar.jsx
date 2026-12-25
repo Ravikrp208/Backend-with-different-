@@ -69,7 +69,7 @@ export default function Navbar() {
             </svg>
             <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#050a08] bg-[#ff6f5e] shadow-[0_0_8px_#ff6f5e]" />
           </span>
-          <span className="hidden font-display text-sm font-semibold tracking-tight text-[#eef5f0] sm:inline">
+          <span className="hidden whitespace-nowrap font-display text-sm font-semibold tracking-tight text-[#eef5f0] sm:inline">
             {PROFILE.shortName}
           </span>
         </a>
