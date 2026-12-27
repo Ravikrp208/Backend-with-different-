@@ -230,8 +230,65 @@
   to { transform: rotate(360deg); }
 }
 
+@keyframes orbit-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
 .animate-orbit-slow {
   animation: orbit-slow 24s linear infinite;
+}
+
+.animate-orbit-inner {
+  animation: orbit-slow 28s linear infinite;
+}
+
+.animate-orbit-inner-counter {
+  animation: orbit-reverse 28s linear infinite;
+}
+
+.animate-orbit-outer {
+  animation: orbit-reverse 40s linear infinite;
+}
+
+.animate-orbit-outer-counter {
+  animation: orbit-slow 40s linear infinite;
+}
+
+.orbit-group:hover .animate-orbit-inner,
+.orbit-group:hover .animate-orbit-inner-counter,
+.orbit-group:hover .animate-orbit-outer,
+.orbit-group:hover .animate-orbit-outer-counter {
+  animation-play-state: paused;
+}
+
+/* Continuous animated emerald-to-coral rim glow breathing on portrait arch */
+@keyframes arch-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 26px 76px -22px rgba(45, 184, 108, 0.44),
+      0 0 0 1px rgba(74, 222, 148, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 30px 92px -18px rgba(74, 222, 148, 0.62),
+      0 0 38px -12px rgba(255, 111, 94, 0.36),
+      0 0 0 1px rgba(255, 139, 123, 0.3);
+  }
+}
+
+.animate-arch-glow {
+  animation: arch-glow-pulse 5.2s ease-in-out infinite;
+}
+
+/* Subtle breathing zoom on portrait image itself */
+@keyframes portrait-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.032); }
+}
+
+.animate-portrait-breathe {
+  animation: portrait-breathe 7.5s ease-in-out infinite;
 }
 
 @keyframes marquee-left {
@@ -308,6 +365,12 @@
   .animate-float-slow,
   .animate-pulse-ring,
   .animate-orbit-slow,
+  .animate-orbit-inner,
+  .animate-orbit-inner-counter,
+  .animate-orbit-outer,
+  .animate-orbit-outer-counter,
+  .animate-arch-glow,
+  .animate-portrait-breathe,
   .text-emerald-shimmer,
   .text-coral-shimmer,
   .wordmark-metallic-animated,

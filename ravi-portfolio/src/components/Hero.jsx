@@ -15,6 +15,7 @@ import {
   SplitWord,
   TextReveal,
 } from './TextReveal'
+import OrbitTechRing from './OrbitTechRing'
 
 const MINI_BADGES = [
   { icon: Server, label: 'Node.js', bg: 'bg-[#0e3422] text-[#7ef0b8]' },
@@ -90,18 +91,18 @@ export default function Hero({ stats }) {
           style={{ y: wordmarkY, scale: wordmarkScale }}
           className="pointer-events-none absolute inset-x-0 top-[6%] z-0 flex select-none flex-col items-center gap-0 sm:top-[38%] sm:grid sm:-translate-y-1/2 sm:grid-cols-2 sm:items-center sm:gap-0"
         >
-          <div className="flex justify-center sm:justify-end sm:pr-[184px] lg:pr-[204px] xl:pr-[218px]">
+          <div className="flex justify-center sm:justify-end sm:pr-[205px] lg:pr-[236px] xl:pr-[252px]">
             <span
               className="whitespace-nowrap font-semibold uppercase leading-[0.86] tracking-[-0.025em]"
-              style={{ fontSize: 'clamp(2.6rem, 6.8vw, 7.6rem)' }}
+              style={{ fontSize: 'clamp(2.4rem, 6.2vw, 7rem)' }}
             >
               <SplitWord text="RAVI" delay={0.08} stagger={0.075} />
             </span>
           </div>
-          <div className="flex justify-center sm:justify-start sm:pl-[184px] lg:pl-[204px] xl:pl-[218px]">
+          <div className="flex justify-center sm:justify-start sm:pl-[205px] lg:pl-[236px] xl:pl-[252px]">
             <span
               className="whitespace-nowrap font-semibold uppercase leading-[0.86] tracking-[-0.025em]"
-              style={{ fontSize: 'clamp(2.6rem, 6.8vw, 7.6rem)' }}
+              style={{ fontSize: 'clamp(2.4rem, 6.2vw, 7rem)' }}
             >
               <SplitWord text="PANDIT" delay={0.28} stagger={0.06} />
             </span>
@@ -117,19 +118,8 @@ export default function Hero({ stats }) {
           className="pointer-events-none absolute bottom-12 left-1/2 -z-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[#1b8a4e]/34 blur-[105px]"
         />
 
-        {/* Delicate Slow-Orbiting Emerald/Coral Halo Arc behind the Arch */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.45 }}
-          className="pointer-events-none absolute bottom-20 left-1/2 z-0 h-[330px] w-[330px] -translate-x-1/2 sm:h-[390px] sm:w-[390px]"
-        >
-          <div className="animate-orbit-slow h-full w-full rounded-full border border-dashed border-[#4ade94]/18">
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#4ade94] shadow-[0_0_12px_#4ade94]" />
-            <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#ff8b7b] shadow-[0_0_10px_#ff8b7b]" />
-          </div>
-        </motion.div>
+        {/* Dual Counter-Rotating Technology Orbit Surrounding the Portrait */}
+        <OrbitTechRing />
 
         {/* One-Time Subtle Radial Halo Ring Pulse on Mount */}
         <motion.div
@@ -177,19 +167,19 @@ export default function Hero({ stats }) {
               }}
               className="portrait-stage-mask relative"
             >
-              {/* Gradient Arch Rim Border */}
-              <div className="portrait-ring-gradient relative rounded-t-full p-[1.5px] shadow-[0_28px_80px_-24px_rgba(45,184,108,0.42)]">
+              {/* Animated Gradient Arch Rim Border with Emerald/Coral Glow Pulse */}
+              <div className="portrait-ring-gradient animate-arch-glow relative rounded-t-full p-[2px]">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full bg-[#050a08]">
                   {/* Subtle Backlight Studio Aura inside the Arch */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-[18%] h-[62%] rounded-full bg-radial from-[#1b7844]/22 via-[#0b2d1d]/10 to-transparent blur-2xl"
+                    className="pointer-events-none absolute inset-x-0 top-[18%] h-[62%] rounded-full bg-radial from-[#1b7844]/26 via-[#0b2d1d]/12 to-transparent blur-2xl"
                   />
 
                   <img
                     src="/images/ravi-portrait-clean.jpg"
                     alt="Ravi Kumar Pandit studio portrait"
-                    className="pointer-events-none relative z-10 h-full w-full select-none object-cover object-[56%_22%] contrast-[1.04] saturate-[1.06] brightness-[1.03]"
+                    className="animate-portrait-breathe pointer-events-none relative z-10 h-full w-full select-none object-cover object-[56%_22%] contrast-[1.05] saturate-[1.08] brightness-[1.04]"
                   />
 
                   {/* Subtle Emerald Right-Edge Studio Rim Tint */}
