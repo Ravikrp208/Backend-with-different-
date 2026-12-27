@@ -12,7 +12,6 @@ import {
   AccentUnderline,
   CountUp,
   ScrambleRole,
-  SplitWord,
   TextReveal,
 } from './TextReveal'
 import OrbitTechRing from './OrbitTechRing'
@@ -84,30 +83,10 @@ export default function Hero({ stats }) {
         className="pointer-events-none absolute bottom-10 right-[18%] -z-10 h-[280px] w-[360px] rounded-full bg-[#ff6f5e]/9 blur-[130px]"
       />
 
-      {/* Monumental Serif Wordmark + Centered Clean Studio Portrait Arch */}
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 items-end justify-center pt-4 sm:pt-6 lg:min-h-[430px]">
-        {/* Layer 1: Towering Editorial Serif Wordmark — Symmetric Flanking Grid so RAVI & PANDIT Never Clip Behind Arch */}
-        <motion.div
-          style={{ y: wordmarkY, scale: wordmarkScale }}
-          className="pointer-events-none absolute inset-x-0 top-[6%] z-0 flex select-none flex-col items-center gap-0 sm:top-[38%] sm:grid sm:-translate-y-1/2 sm:grid-cols-2 sm:items-center sm:gap-0"
-        >
-          <div className="flex justify-center sm:justify-end sm:pr-[205px] lg:pr-[236px] xl:pr-[252px]">
-            <span
-              className="whitespace-nowrap font-semibold uppercase leading-[0.86] tracking-[-0.025em]"
-              style={{ fontSize: 'clamp(2.4rem, 6.2vw, 7rem)' }}
-            >
-              <SplitWord text="RAVI" delay={0.08} stagger={0.075} />
-            </span>
-          </div>
-          <div className="flex justify-center sm:justify-start sm:pl-[205px] lg:pl-[236px] xl:pl-[252px]">
-            <span
-              className="whitespace-nowrap font-semibold uppercase leading-[0.86] tracking-[-0.025em]"
-              style={{ fontSize: 'clamp(2.4rem, 6.2vw, 7rem)' }}
-            >
-              <SplitWord text="PANDIT" delay={0.28} stagger={0.06} />
-            </span>
-          </div>
-        </motion.div>
+      {/* Monumental Single-Line Wordmark BEHIND Transparent Cutout Portrait */}
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-end pt-2 sm:pt-3">
+        {/* Stage Wrapper for Background Wordmark + Orbiting Tech Rings + Portrait Cutout */}
+        <div className="relative flex w-full items-end justify-center lg:min-h-[380px]">
 
         {/* Expanding Forest-Emerald Spotlight Aura behind Portrait */}
         <motion.div
@@ -115,8 +94,36 @@ export default function Hero({ stats }) {
           initial={{ scale: 0.4, opacity: 0 }}
           animate={{ scale: [0.4, 1.12, 1], opacity: [0, 0.9, 0.78] }}
           transition={{ duration: 1.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-12 left-1/2 -z-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[#1b8a4e]/34 blur-[105px]"
+          className="pointer-events-none absolute bottom-12 left-1/2 -z-10 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[#1b8a4e]/34 blur-[105px]"
         />
+
+        {/* Layer 1: Full-Width Editorial Watermark — Ravi (Left) · Kumar (Center behind portrait) · Pandit (Right) */}
+        <motion.div
+          style={{ y: wordmarkY, scale: wordmarkScale }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute inset-x-0 top-[30%] z-[6] flex w-full -translate-y-1/2 select-none items-center justify-between px-1 drop-shadow-[0_6px_26px_rgba(74,222,148,0.18)] sm:top-[33%] sm:px-2 lg:top-[35%]"
+        >
+          <span
+            className="wordmark-metallic block whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[0.06em]"
+            style={{ fontSize: 'clamp(1.25rem, 6.4vw, 6rem)' }}
+          >
+            RAVI
+          </span>
+          <span
+            className="wordmark-metallic block whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[0.06em]"
+            style={{ fontSize: 'clamp(1.25rem, 6.4vw, 6rem)' }}
+          >
+            KUMAR
+          </span>
+          <span
+            className="wordmark-metallic block whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[0.06em]"
+            style={{ fontSize: 'clamp(1.25rem, 6.4vw, 6rem)' }}
+          >
+            PANDIT
+          </span>
+        </motion.div>
 
         {/* Dual Counter-Rotating Technology Orbit Surrounding the Portrait */}
         <OrbitTechRing />
@@ -130,18 +137,18 @@ export default function Hero({ stats }) {
           className="pointer-events-none absolute bottom-24 left-1/2 z-0 h-[270px] w-[270px] -translate-x-1/2 rounded-full border border-[#ff8b7b]/55"
         />
 
-        {/* Layer 2: Ravi's Clean Editorial Studio Portrait Stage */}
+        {/* Layer 2: Ravi's Transparent Portrait Cutout — Blends Directly Over Background Text */}
         <motion.div
           style={{ y: portraitY, x: shiftX, perspective: '1000px' }}
-          className="relative z-10 flex w-full items-end justify-center"
+          className="pointer-events-none relative z-10 flex w-full items-end justify-center"
         >
           <motion.div
             style={{ rotateY: tiltY, rotateX: tiltX, transformStyle: 'preserve-3d' }}
             initial={{
               opacity: 0,
               y: 52,
-              scale: 0.94,
-              filter: 'blur(10px) brightness(0.6)',
+              scale: 0.96,
+              filter: 'blur(10px) brightness(0.65)',
             }}
             animate={{
               opacity: 1,
@@ -154,7 +161,7 @@ export default function Hero({ stats }) {
               delay: 0.2,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative w-[276px] sm:w-[324px] lg:w-[356px] xl:w-[378px]"
+            className="relative w-[270px] sm:w-[330px] lg:w-[375px] xl:w-[400px]"
           >
             {/* Gentle Continuous Breathing Float after Reveal */}
             <motion.div
@@ -167,43 +174,17 @@ export default function Hero({ stats }) {
               }}
               className="portrait-stage-mask relative"
             >
-              {/* Animated Gradient Arch Rim Border with Emerald/Coral Glow Pulse */}
-              <div className="portrait-ring-gradient animate-arch-glow relative rounded-t-full p-[2px]">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full bg-[#050a08]">
-                  {/* Subtle Backlight Studio Aura inside the Arch */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-[18%] h-[62%] rounded-full bg-radial from-[#1b7844]/26 via-[#0b2d1d]/12 to-transparent blur-2xl"
-                  />
+              {/* Soft Backlight Studio Aura behind the Cutout */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-[20%] h-[58%] rounded-full bg-radial from-[#1b7844]/28 via-[#0b2d1d]/12 to-transparent blur-2xl"
+              />
 
-                  <img
-                    src="/images/ravi-portrait-clean.jpg"
-                    alt="Ravi Kumar Pandit studio portrait"
-                    className="animate-portrait-breathe pointer-events-none relative z-10 h-full w-full select-none object-cover object-[56%_22%] contrast-[1.05] saturate-[1.08] brightness-[1.04]"
-                  />
-
-                  {/* Subtle Emerald Right-Edge Studio Rim Tint */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/3 bg-gradient-to-l from-[#4ade94]/10 via-transparent to-transparent"
-                  />
-
-                  {/* One-Time Diagonal Studio Sheen Sweep on First Load */}
-                  <motion.div
-                    aria-hidden="true"
-                    initial={{ x: '-140%', opacity: 0 }}
-                    animate={{ x: '220%', opacity: [0, 0.55, 0] }}
-                    transition={{ duration: 1.35, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                    className="pointer-events-none absolute inset-y-0 left-0 z-30 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/14 to-transparent blur-sm"
-                  />
-
-                  {/* Soft Top Inner Vignette so Arch Edge Feels Seamless */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 rounded-t-full shadow-[inset_0_18px_42px_-12px_rgba(5,10,8,0.72),inset_0_0_24px_rgba(74,222,148,0.12)]"
-                  />
-                </div>
-              </div>
+              <img
+                src="/images/ravi-portrait.png"
+                alt="Ravi Kumar Pandit studio portrait"
+                className="animate-portrait-breathe pointer-events-none relative z-10 mx-auto h-auto w-full select-none object-contain drop-shadow-[0_24px_48px_rgba(34,139,34,0.28)]"
+              />
             </motion.div>
           </motion.div>
         </motion.div>
@@ -247,6 +228,7 @@ export default function Hero({ stats }) {
             </span>
           </div>
         </motion.div>
+        </div>
       </div>
 
       {/* Bottom Composition Row: Left Headline & Pills + Right 3 Asymmetric Glass Cards */}

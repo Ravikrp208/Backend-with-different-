@@ -64,15 +64,16 @@
 /* Towering metallic serif poster text behind focal subject */
 .wordmark-metallic {
   font-family: var(--font-serif-poster);
+  color: #e2f5ea;
   background: linear-gradient(
     180deg,
-    rgba(226, 245, 236, 0.68) 0%,
-    rgba(162, 204, 183, 0.38) 56%,
-    rgba(56, 112, 84, 0.1) 100%
+    rgba(232, 248, 239, 0.88) 0%,
+    rgba(164, 224, 192, 0.62) 58%,
+    rgba(74, 168, 118, 0.24) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 @keyframes wordmark-sheen {
@@ -82,21 +83,21 @@
 
 .wordmark-metallic-animated {
   font-family: var(--font-serif-poster);
+  color: #e4f4eb;
   background: linear-gradient(
     108deg,
-    rgba(155, 198, 177, 0.32) 0%,
-    rgba(218, 242, 230, 0.62) 34%,
-    rgba(126, 240, 184, 0.86) 48%,
-    rgba(255, 196, 184, 0.68) 56%,
-    rgba(182, 218, 199, 0.42) 68%,
-    rgba(72, 126, 98, 0.16) 100%
+    rgba(218, 240, 228, 0.86) 0%,
+    rgba(244, 252, 247, 0.98) 32%,
+    rgba(126, 240, 184, 1) 48%,
+    rgba(255, 202, 190, 0.94) 58%,
+    rgba(222, 242, 232, 0.88) 72%,
+    rgba(164, 216, 190, 0.78) 100%
   );
   background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
   animation: wordmark-sheen 7.5s ease-in-out infinite;
-  filter: drop-shadow(0 12px 30px rgba(10, 32, 22, 0.55));
 }
 
 @keyframes caret-pulse {

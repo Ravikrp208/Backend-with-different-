@@ -83,7 +83,7 @@ export function TextReveal({
 
 /**
  * Smooth letter-by-letter masked 3D reveal for giant serif wordmarks.
- * Includes a subtle metallic sheen sweep after entrance.
+ * Supports an infinite drift-free synchronized keyframe loop (`loop={true}`).
  */
 export function SplitWord({
   text,
@@ -91,6 +91,10 @@ export function SplitWord({
   letterClassName = 'wordmark-metallic-animated',
   delay = 0,
   stagger = 0.065,
+  loop = false,
+  startIndex = 0,
+  step = 0.036,
+  cycleDuration = 7.4,
 }) {
   const prefersReduced = useReducedMotion()
   const letters = text.split('')
@@ -112,33 +116,72 @@ export function SplitWord({
       style={{ perspective: '1000px' }}
       className={`inline-flex overflow-hidden px-[0.04em] py-[0.08em] ${className}`}
     >
-      {letters.map((char, idx) => (
-        <motion.span
-          key={`${char}-${idx}`}
-          className={`inline-block origin-bottom will-change-transform ${letterClassName}`}
-          initial={{
-            y: '118%',
-            rotateX: -52,
-            scale: 0.9,
-            opacity: 0,
-            filter: 'blur(12px)',
-          }}
-          animate={{
-            y: '0%',
-            rotateX: 0,
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)',
-          }}
-          transition={{
-            duration: 0.95,
-            delay: delay + idx * stagger,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-        >
-          {char === ' ' ? '\u00A0' : char}
-        </motion.span>
-      ))}
+      {letters.map((char, idx) => {
+        if (loop) {
+          const globalIdx = startIndex + idx
+          const tStart = Math.min(0.02 + globalIdx * step, 0.56)
+          const tIn = Math.min(tStart + 0.07, 0.67)
+          const tHold = Math.min(0.79 + globalIdx * 0.0045, 0.875)
+          const tOut = Math.min(tHold + 0.075, 0.965)
+
+          return (
+            <motion.span
+              key={`${char}-${idx}`}
+              className={`inline-block origin-bottom will-change-transform ${letterClassName}`}
+              animate={{
+                y: ['118%', '118%', '0%', '0%', '-112%', '-112%'],
+                rotateX: [-52, -52, 0, 0, 34, 34],
+                scale: [0.88, 0.88, 1, 1, 0.92, 0.92],
+                opacity: [0, 0, 1, 1, 0, 0],
+                filter: [
+                  'blur(10px)',
+                  'blur(10px)',
+                  'blur(0px)',
+                  'blur(0px)',
+                  'blur(8px)',
+                  'blur(8px)',
+                ],
+              }}
+              transition={{
+                duration: cycleDuration,
+                times: [0, tStart, tIn, tHold, tOut, 1],
+                ease: [0.16, 1, 0.3, 1],
+                repeat: Infinity,
+              }}
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </motion.span>
+          )
+        }
+
+        return (
+          <motion.span
+            key={`${char}-${idx}`}
+            className={`inline-block origin-bottom will-change-transform ${letterClassName}`}
+            initial={{
+              y: '118%',
+              rotateX: -52,
+              scale: 0.9,
+              opacity: 0,
+              filter: 'blur(12px)',
+            }}
+            animate={{
+              y: '0%',
+              rotateX: 0,
+              scale: 1,
+              opacity: 1,
+              filter: 'blur(0px)',
+            }}
+            transition={{
+              duration: 0.95,
+              delay: delay + idx * stagger,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </motion.span>
+        )
+      })}
     </span>
   )
 }

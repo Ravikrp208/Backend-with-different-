@@ -107,7 +107,7 @@ function OrbitNode({ item, counterClass }) {
       <div className={counterClass}>
         <div
           title={item.label}
-          className={`group/pill relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-125 sm:h-11 sm:w-11 ${TONE_CLASSES[item.tone]}`}
+          className={`group/pill relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-125 sm:h-10 sm:w-10 ${TONE_CLASSES[item.tone]}`}
         >
           {TECH_GLYPHS[item.id]}
           <span className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#4ade94]/25 bg-[#050a08]/95 px-2 py-0.5 font-mono text-[9px] font-medium text-[#d6eee0] opacity-0 shadow-lg transition-all duration-200 group-hover/pill:opacity-100">
@@ -131,10 +131,10 @@ export default function OrbitTechRing() {
       initial={{ opacity: 0, scale: 0.78 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1.15, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="orbit-group pointer-events-none absolute left-1/2 top-[48%] z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:top-[47%]"
+      className="orbit-group pointer-events-none absolute left-1/2 top-[50%] z-[1] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
     >
       {/* Inner Ring (Clockwise — 6 core stack icons) */}
-      <div className="relative h-[340px] w-[340px] sm:h-[400px] sm:w-[400px] lg:h-[438px] lg:w-[438px] xl:h-[462px] xl:w-[462px]">
+      <div className="relative h-[296px] w-[296px] sm:h-[344px] sm:w-[344px] lg:h-[372px] lg:w-[372px] xl:h-[392px] xl:w-[392px]">
         <div className="animate-orbit-inner absolute inset-0 rounded-full border border-dashed border-[#4ade94]/24">
           {INNER_TECH.map((item) => (
             <OrbitNode
@@ -147,7 +147,7 @@ export default function OrbitTechRing() {
       </div>
 
       {/* Outer Ring (Counter-Clockwise — 6 cloud/language icons) */}
-      <div className="pointer-events-none absolute h-[424px] w-[424px] sm:h-[500px] sm:w-[500px] lg:h-[550px] lg:w-[550px] xl:h-[580px] xl:w-[580px]">
+      <div className="pointer-events-none absolute h-[368px] w-[368px] sm:h-[422px] sm:w-[422px] lg:h-[456px] lg:w-[456px] xl:h-[480px] xl:w-[480px]">
         <div className="animate-orbit-outer absolute inset-0 rounded-full border border-dashed border-[#ff8b7b]/18">
           {OUTER_TECH.map((item) => (
             <OrbitNode
